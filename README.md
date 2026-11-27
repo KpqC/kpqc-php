@@ -187,11 +187,12 @@ All sizes are in bytes.
 | `smaugt256` | 1,440 | 1,728 | 1,376 | 32 |
 | `timer` | 672 | 832 | 608 | 32 |
 
-Methods reject values of the wrong size. Signature verification returns
-`false` for an invalid signature. NTRU+ rejects a non-canonical public key or
-an invalid ciphertext. SMAUG-T performs implicit rejection and returns a
-replacement secret instead; that value does not equal the sender's shared
-secret.
+Incorrect key or ciphertext lengths and contexts longer than 255 bytes throw
+`InvalidArgumentException`. Signature verification returns `false` for invalid
+signatures, including signatures of the wrong length. NTRU+ rejects a
+non-canonical public key or an invalid ciphertext. SMAUG-T performs implicit
+rejection and returns a replacement secret instead; that value does not equal
+the sender's shared secret.
 
 ## Known-answer tests
 
